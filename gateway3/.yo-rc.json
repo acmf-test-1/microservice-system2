@@ -1,0 +1,30 @@
+{
+  "generator-jhipster": {
+    "applicationType": "gateway",
+    "authenticationType": "jwt",
+    "baseName": "gateway3",
+    "buildTool": "maven",
+    "cacheProvider": "ehcache",
+    "clientFramework": "react",
+    "clientPackageManager": "npm",
+    "creationTimestamp": 1772123354226,
+    "databaseType": "sql",
+    "enableHibernateCache": true,
+    "enableTranslation": false,
+    "entities": [],
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "e1fb95ddb559028eee6eda9f60267161893c1462283e536e49a8194ba86807f5",
+    "languages": ["en"],
+    "microfrontend": false,
+    "nativeLanguage": "en",
+    "packageName": "com.example.service",
+    "prodDatabaseType": "postgresql",
+    "reactive": true,
+    "serverPort": "8084",
+    "serviceDiscoveryType": "eureka",
+    "skipClient": false,
+    "skipServer": false,
+    "skipUserManagement": false,
+    "testFrameworks": ["cucumber"]
+  }
+}

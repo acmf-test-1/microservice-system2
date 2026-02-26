@@ -1,0 +1,56 @@
+version: '3.8'
+services:
+  servicetest2:
+    image: public.ecr.aws/c4d3l3m6/servicetest2:latest
+    container_name: servicetest2
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    networks:
+      - app-network
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/servicetest2
+      - SPRING_LIQUIBASE_URL=jdbc:postgresql://postgres:5432/servicetest2
+      - SPRING_R2DBC_URL=r2dbc:postgresql://postgres:5432/servicetest2
+      - SERVER_SERVLET_SESSION_COOKIE_SECURE=false
+      - JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=YzNmZGM5NzQyMzU4MGQ4NDM4NjgwOTc0ZWU3OTlmMjE5YjYwZGIwN2UyZTU1NjgwYThhZmI2N2UzZTAxZGU2Yzc2Y2VlODQ5N2IyNzhjNDY4ZGI2ZmMzNjI1YTA5OTk4ODg1ZTVlODdkNDU4NTI1MzM4MmZjYmE4ZTE3MGE2ZmQ=
+      - SPRING_DATASOURCE_USERNAME=servicetest2_user
+      - SPRING_DATASOURCE_PASSWORD=servicetest2_pass
+      - SPRING_LIQUIBASE_USERNAME=servicetest2_user
+      - SPRING_LIQUIBASE_PASSWORD=servicetest2_pass
+      - SPRING_R2DBC_USERNAME=servicetest2_user
+      - SPRING_R2DBC_PASSWORD=servicetest2_pass
+      - SPRING_CLOUD_CONFIG_ENABLED=false
+      - SPRING_CLOUD_CONFIG_FAIL_FAST=false
+      - SPRING_CONFIG_IMPORT=
+      - EUREKA_CLIENT_ENABLED=false
+  gateway3:
+    image: public.ecr.aws/c4d3l3m6/gateway3:latest
+    container_name: gateway3
+    restart: unless-stopped
+    ports:
+      - "8084:8084"
+    networks:
+      - app-network
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/gateway3
+      - SPRING_LIQUIBASE_URL=jdbc:postgresql://postgres:5432/gateway3
+      - SPRING_R2DBC_URL=r2dbc:postgresql://postgres:5432/gateway3
+      - SERVER_SERVLET_SESSION_COOKIE_SECURE=false
+      - JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=YzNmZGM5NzQyMzU4MGQ4NDM4NjgwOTc0ZWU3OTlmMjE5YjYwZGIwN2UyZTU1NjgwYThhZmI2N2UzZTAxZGU2Yzc2Y2VlODQ5N2IyNzhjNDY4ZGI2ZmMzNjI1YTA5OTk4ODg1ZTVlODdkNDU4NTI1MzM4MmZjYmE4ZTE3MGE2ZmQ=
+      - SPRING_DATASOURCE_USERNAME=gateway3_user
+      - SPRING_DATASOURCE_PASSWORD=gateway3_pass
+      - SPRING_LIQUIBASE_USERNAME=gateway3_user
+      - SPRING_LIQUIBASE_PASSWORD=gateway3_pass
+      - SPRING_R2DBC_USERNAME=gateway3_user
+      - SPRING_R2DBC_PASSWORD=gateway3_pass
+      - SPRING_CLOUD_CONFIG_ENABLED=false
+      - SPRING_CLOUD_CONFIG_FAIL_FAST=false
+      - SPRING_CONFIG_IMPORT=
+      - EUREKA_CLIENT_ENABLED=false
+
+networks:
+  app-network:
+    external: true
